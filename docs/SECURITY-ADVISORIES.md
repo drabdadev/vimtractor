@@ -4,7 +4,7 @@
 
 > **Aggiornamento automatico del 2026-12-10:** rilevate **4 nuove vulnerabilità** di gravità ALTA verificate (advisory ufficiale Node.js del 9 dicembre 2026 + NVD + CVE.org) sul runtime `node` 24.22.3 (prod): CVE-2026-143941 (CVSS 7.5), CVE-2026-143942 (CVSS 7.5), CVE-2026-143943 (CVSS 7.4) e CVE-2026-143948 (CVSS 7.5), corrette in **22.24.0 / 24.24.0 / 26.15.0** (a seconda della linea). Le altre voci non sono cambiate.
 
-Ultimo controllo: **2026-12-10** (prima analisi: 2026-11-05; monitoraggio automatico dipendenze).
+Ultimo controllo: **2026-12-11** (prima analisi: 2026-11-05; monitoraggio automatico dipendenze).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
