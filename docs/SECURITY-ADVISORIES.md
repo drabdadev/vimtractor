@@ -4,7 +4,8 @@
 
 > **Aggiornamento automatico del 2026-12-10:** rilevate **4 nuove vulnerabilità** di gravità ALTA verificate (advisory ufficiale Node.js del 9 dicembre 2026 + NVD + CVE.org) sul runtime `node` 24.22.3 (prod): CVE-2026-143941 (CVSS 7.5), CVE-2026-143942 (CVSS 7.5), CVE-2026-143943 (CVSS 7.4) e CVE-2026-143948 (CVSS 7.5), corrette in **22.24.0 / 24.24.0 / 26.15.0** (a seconda della linea). Le altre voci non sono cambiate.
 
-Ultimo controllo: **2026-12-11** (prima analisi: 2026-11-05; monitoraggio automatico dipendenze).
+> **Aggiornamento automatico del 2026-12-12:** rilevata **una nuova vulnerabilità** CRITICA verificata (GitHub Security Advisory + NVD + catalogo CISA KEV, aggiunta il 2026-12-11): GHSA-p4f5-76q4-ffq7 / CVE-2026-140097 (CVSS 9.1), RCE sul dev server di `vite`. Versioni installate e correzioni: `vite` 7.3.7 → **7.3.8**. Nessun'altra voce è cambiata.
+Ultimo controllo: **2026-12-12** (prima analisi: 2026-11-05; monitoraggio automatico dipendenze).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
@@ -13,9 +14,24 @@ Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
 
 | Pacchetto | Versione installata | Ambito | N. advisory | Gravità max | Versione corretta minima | Stato |
 |---|---|---|---|---|---|---|
+| `vite` | 7.3.7 | dev | 1 | CRITICA (9.1) · KEV | 7.3.8 | aperto |
 | `node` (runtime Node.js) | 24.22.3 | prod | 4 | ALTA (7.5) | 24.24.0 | aperto |
 
 ## Dettaglio
+
+### `vite` 7.3.7 (dev)
+
+File: `package-lock.json`
+
+**Azione consigliata:** aggiornare `vite` almeno a **7.3.8** (se è una dipendenza transitiva, aggiornare il pacchetto che la richiede o usare `overrides` in package.json), rigenerare il lockfile e rieseguire build e test. Nel frattempo non esporre il dev server alla rete (evitare `--host`/`server.host`).
+
+- **GHSA-p4f5-76q4-ffq7** / CVE-2026-140097 — gravità CRITICA (CVSS 9.1 v4.0) · presente nel catalogo CISA KEV (aggiunta 2026-12-11)
+  - Problema: Vite: esecuzione di codice remoto tramite il modulo virtuale `__vite-browser-external` (identificatori di modulo derivati dall'URL inseriti senza escaping)
+  - Impatto: un attaccante remoto non autenticato che raggiunge il dev server di Vite può leggere file locali fuori dalla cartella consentita ed eseguire codice arbitrario nel processo del dev server. Colpisce solo chi espone il dev server alla rete (`--host` / `server.host`); non riguarda i file statici già compilati serviti in produzione. Sfruttamento attivo segnalato da CISA.
+  - Versione corretta: 7.3.8
+  - Fonti verificate: [GHSA](https://github.com/vitejs/vite/security/advisories/GHSA-p4f5-76q4-ffq7) · [NVD](https://nvd.nist.gov/vuln/detail/CVE-2026-140097) · [CISA KEV](https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-140097)
+  - Rilevata il: 2026-12-12
+  - Stato: aperto
 
 ### `node` (runtime Node.js) 24.22.3 (prod)
 
