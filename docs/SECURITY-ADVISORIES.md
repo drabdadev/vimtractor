@@ -5,7 +5,7 @@
 > **Aggiornamento automatico del 2026-12-10:** rilevate **4 nuove vulnerabilità** di gravità ALTA verificate (advisory ufficiale Node.js del 9 dicembre 2026 + NVD + CVE.org) sul runtime `node` 24.22.3 (prod): CVE-2026-143941 (CVSS 7.5), CVE-2026-143942 (CVSS 7.5), CVE-2026-143943 (CVSS 7.4) e CVE-2026-143948 (CVSS 7.5), corrette in **22.24.0 / 24.24.0 / 26.15.0** (a seconda della linea). Le altre voci non sono cambiate.
 
 > **Aggiornamento automatico del 2026-12-12:** rilevata **una nuova vulnerabilità** CRITICA verificata (GitHub Security Advisory + NVD + catalogo CISA KEV, aggiunta il 2026-12-11): GHSA-p4f5-76q4-ffq7 / CVE-2026-140097 (CVSS 9.1), RCE sul dev server di `vite`. Versioni installate e correzioni: `vite` 7.3.7 → **7.3.8**. Nessun'altra voce è cambiata.
-Ultimo controllo: **2026-12-17** (prima analisi: 2026-11-05; monitoraggio automatico dipendenze).
+Ultimo controllo: **2026-12-18** (prima analisi: 2026-11-05; monitoraggio automatico dipendenze).
 Criteri: solo vulnerabilità con CVSS ≥ 7 o presenti nel catalogo CISA KEV, che colpiscono la versione esatta installata nel lockfile, con fix disponibile, verificate su almeno due fonti ufficiali (GitHub Advisory Database + NVD e/o advisory del progetto).
 
 Legenda ambito: **prod** = dipendenza di runtime; **dev** = solo sviluppo/build.
